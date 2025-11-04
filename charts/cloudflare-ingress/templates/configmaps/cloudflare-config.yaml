@@ -1,0 +1,19 @@
+{{- define "cloudflared.configmap.data" -}}
+tunnel: {{ .Values.tunnel }}
+credentials-file: /etc/cloudflared/credentials/credentials.json
+ingress:
+{{- range .Values.ingress }}
+  - hostname: {{ .hostname }}
+    service: {{ .service }}
+{{- end }}
+  - service: http_status:404
+{{- end -}}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudflared-config
+  namespace: {{ .Values.namespace }}
+data:
+  config.yaml: |
+{{ include "cloudflared.configmap.data" . | indent 4 }}

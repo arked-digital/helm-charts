@@ -1,0 +1,48 @@
+# Default values for cloudflared.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Namespace where the cloudflared deployment will be created
+namespace: cloudflared
+
+# Cloudflare Tunnel name
+# This should match the name of your tunnel in Cloudflare Zero Trust dashboard
+tunnel: my-tunnel
+
+# Name of the Kubernetes secret containing Cloudflare Tunnel credentials
+# The secret should contain a file named 'credentials.json' with your tunnel credentials
+# Example: kubectl create secret generic cloudflared-credentials --from-file=credentials.json=/path/to/credentials.json
+secretName: cloudflared-credentials
+
+# Image configuration
+image:
+  repository: cloudflare/cloudflared
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+# Resource limits and requests
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+# Replica count for the deployment
+replicas: 1
+
+# Ingress rules for Cloudflare Tunnel
+# Each entry maps a hostname to a Kubernetes service
+# Example:
+# ingress:
+#   - hostname: app.example.com
+#     service: http://my-service.my-namespace.svc.cluster.local:80
+#   - hostname: api.example.com
+#     service: http://api-service.api.svc.cluster.local:8080
+ingress: []
+  # Example ingress entries (uncomment and modify as needed):
+  # - hostname: app.example.com
+  #   service: http://app-service.default.svc.cluster.local:80
+  # - hostname: api.example.com
+  #   service: http://api-service.default.svc.cluster.local:8080
