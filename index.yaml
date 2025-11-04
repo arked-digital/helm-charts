@@ -1,0 +1,25 @@
+apiVersion: v1
+entries:
+  cloudflare-ingress:
+  - apiVersion: v2
+    appVersion: latest
+    created: "2025-11-04T13:31:29.64306978Z"
+    description: A Helm chart for deploying Cloudflare Tunnel (cloudflared) to Kubernetes
+    digest: 74e3bad13e9479c739691f2bd3e4923335f32a4ea72ac6ce4e0b415578e6014c
+    home: https://github.com/arked-digital/cloudflare-ingress
+    keywords:
+    - cloudflare
+    - tunnel
+    - cloudflared
+    - ingress
+    - networking
+    maintainers:
+    - name: arked-digital
+    name: cloudflare-ingress
+    sources:
+    - https://github.com/arked-digital/cloudflare-ingress
+    type: application
+    urls:
+    - https://github.com/arked-digital/helm-charts/releases/download/cloudflare-ingress-0.0.1/cloudflare-ingress-0.0.1.tgz
+    version: 0.0.1
+generated: "2025-11-04T13:31:29.643074669Z"
